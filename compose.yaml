@@ -1,0 +1,42 @@
+services:
+
+  # Reverse proxy
+  traefik:
+    image: traefik:v3.8.0
+    restart: unless-stopped
+
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+    networks:
+      - proxy
+
+  # Static information page
+  info:
+    image: nginx:1.31.10
+    restart: unless-stopped
+
+    volumes:
+      - ./apps/info:/usr/share/nginx/html:ro
+
+    networks:
+      - proxy
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.info.rule=Host(`info.${LOCAL_DOMAIN}`)"
+      - "traefik.http.routers.info.entrypoints=web"
+      - "traefik.http.services.info.loadbalancer.server.port=80"
+
+networks:
+
+  proxy:
+    driver: bridge

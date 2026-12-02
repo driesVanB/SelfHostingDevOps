@@ -1,0 +1,15 @@
+.env
+
+*.log
+
+node_modules/
+dist/
+.angular/
+
+bin/
+obj/
+.vs/
+
+config/authelia/users_database.yml
+
+backups/
