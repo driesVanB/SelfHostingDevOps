@@ -52,7 +52,44 @@ services:
       - "traefik.http.routers.adarkroom.entrypoints=web"
       - "traefik.http.services.adarkroom.loadbalancer.server.port=80"
 
+  #GameVault
+  gamevault:
+    image: phalcode/gamevault-backend:17.2.0
+    restart: unless-stopped
+
+    environment:
+      DB_SYSTEM: SQLITE
+      WEB_UI_ENABLED: "true"
+      ANALYTICS_ENABLED: "false"
+
+    volumes:
+      - gamevault-config:/config
+      - gamevault-files:/files
+      - gamevault-media:/media
+      - gamevault-savefiles:/savefiles
+      - gamevault-logs:/logs
+      - gamevault-db:/db
+
+    networks:
+      - proxy
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.gamevault.rule=Host(`games.${DOMAIN}`)"
+      - "traefik.http.routers.gamevault.entrypoints=web"
+      - "traefik.http.services.gamevault.loadbalancer.server.port=8080"
+
 networks:
 
   proxy:
     driver: bridge
+
+
+volumes:
+
+  gamevault-config:
+  gamevault-files:
+  gamevault-media:
+  gamevault-savefiles:
+  gamevault-logs:
+  gamevault-db:
