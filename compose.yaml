@@ -1,6 +1,6 @@
 services:
 
-  # Reverse proxy
+  #Reverse Proxy
   traefik:
     image: traefik:v3.8.0
     restart: unless-stopped
@@ -19,7 +19,7 @@ services:
     networks:
       - proxy
 
-  # Static information page
+  #static info page
   info:
     image: nginx:1.31.10
     restart: unless-stopped
@@ -32,9 +32,25 @@ services:
 
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.info.rule=Host(`info.${LOCAL_DOMAIN}`)"
+      - "traefik.http.routers.info.rule=Host(`info.${DOMAIN}`)"
       - "traefik.http.routers.info.entrypoints=web"
       - "traefik.http.services.info.loadbalancer.server.port=80"
+
+  #A Dark Room
+  adarkroom:
+    build:
+      context: ./apps/adarkroom
+    image: selfhosting/adarkroom:1.4
+    restart: unless-stopped
+
+    networks:
+      - proxy
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.adarkroom.rule=Host(`darkroom.${DOMAIN}`)"
+      - "traefik.http.routers.adarkroom.entrypoints=web"
+      - "traefik.http.services.adarkroom.loadbalancer.server.port=80"
 
 networks:
 
