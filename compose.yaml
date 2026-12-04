@@ -97,6 +97,26 @@ services:
       - "traefik.http.routers.oasis.entrypoints=web"
       - "traefik.http.services.oasis.loadbalancer.server.port=8000"
 
+  #Uptime Kuma
+  uptime-kuma:
+    image: louislam/uptime-kuma:2.5.13
+    restart: unless-stopped
+
+    volumes:
+      - uptime-kuma-data:/app/data
+
+    networks:
+      - proxy
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.uptime-kuma.rule=Host(`status.${DOMAIN}`)"
+      - "traefik.http.routers.uptime-kuma.entrypoints=web"
+      - "traefik.http.services.uptime-kuma.loadbalancer.server.port=3001"
+
+
+
+
 networks:
 
   proxy:
@@ -114,3 +134,5 @@ volumes:
 
   oasis-data:
   oasis-storage:
+
+  uptime-kuma-data:
