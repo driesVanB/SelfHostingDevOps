@@ -13,3 +13,5 @@ obj/
 config/authelia/users_database.yml
 
 backups/
+
+/media/jellyfin/
