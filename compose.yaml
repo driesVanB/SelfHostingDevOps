@@ -133,12 +133,46 @@ services:
       - "traefik.http.routers.jellyfin.entrypoints=web"
       - "traefik.http.services.jellyfin.loadbalancer.server.port=8096"
 
+  #MySQL Database voor todo
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+
+    ports:
+      - "127.0.0.1:${MYSQL_PORT}:3306"
+
+    volumes:
+      - todo-mysql-data:/var/lib/mysql
+      - type: bind
+        source: ./apps/todoList/database/init
+        target: /docker-entrypoint-initdb.d
+        read_only: true
+
+    networks:
+      - todo-db
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u\"$${MYSQL_USER}\" -p\"$${MYSQL_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
 
 
 
 networks:
 
   proxy:
+    driver: bridge
+
+  todo-db:
     driver: bridge
 
 
@@ -158,3 +192,5 @@ volumes:
 
   jellyfin-config:
   jellyfin-cache:
+
+  todo-mysql-data:
