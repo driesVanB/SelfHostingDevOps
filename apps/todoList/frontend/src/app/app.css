@@ -1,0 +1,172 @@
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 20px;
+    background: #f5f6fa;
+}
+
+.todo-container {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+
+.header {
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #7165d8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 10px 0;
+    font-size: 36px;
+    color: #24243a;
+}
+
+.subtitle {
+    color: #85859a;
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.add-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #e4e4ee;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+.add-form input:focus {
+    border-color: #7165d8;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.add-form button {
+    padding: 14px 18px;
+    color: white;
+    background: #7165d8;
+}
+
+.add-form button:hover {
+    background: #5d50c5;
+}
+
+.task-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.task-summary h2 {
+    font-size: 18px;
+    color: #24243a;
+}
+
+.task-summary span {
+    color: #85859a;
+    font-size: 13px;
+}
+
+.todo-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.todo-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 5px;
+    border-bottom: 1px solid #eeeeF4;
+}
+
+.todo-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    color: #35354a;
+}
+
+.todo-label input {
+    width: 17px;
+    height: 17px;
+    accent-color: #7165d8;
+}
+
+.completed .todo-label span {
+    color: #a0a0af;
+    text-decoration: line-through;
+}
+
+.delete-button {
+    width: 30px;
+    height: 30px;
+    font-size: 21px;
+    color: #999;
+    background: transparent;
+}
+
+.delete-button:hover {
+    color: #e05252;
+    background: #fff0f0;
+}
+
+.empty-state {
+    padding: 35px 10px;
+    text-align: center;
+    color: #85859a;
+}
+
+.empty-state p {
+    font-weight: 600;
+    color: #45455a;
+}
+
+@media (max-width: 550px) {
+    .page {
+        padding: 25px 12px;
+    }
+
+    .todo-container {
+        padding: 25px 18px;
+    }
+
+    .add-form {
+        flex-direction: column;
+    }
+
+    .add-form button {
+        width: 100%;
+    }
+}

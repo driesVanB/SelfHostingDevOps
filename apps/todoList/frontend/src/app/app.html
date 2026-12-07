@@ -1,0 +1,100 @@
+<main class="page">
+
+    <section class="todo-container">
+
+        <header class="header">
+            <p class="eyebrow">MY PERSONAL SPACE</p>
+
+            <h1>Mijn taken</h1>
+
+            <p class="subtitle">
+                Organiseer je dag, één taak tegelijk.
+            </p>
+        </header>
+
+        <form class="add-form"
+              (submit)="onSubmit($event, taskInput)">
+
+            <input
+                #taskInput
+                type="text"
+                placeholder="Welke taak wil je toevoegen?"
+                maxlength="200"
+                autocomplete="off"
+            >
+
+            <button type="submit">
+                + Toevoegen
+            </button>
+
+        </form>
+
+        <section class="task-section">
+
+            <div class="task-summary">
+                <h2>Mijn taken</h2>
+
+                <span>
+                    {{ completedCount() }} / {{ todos().length }} voltooid
+                </span>
+            </div>
+
+            @if (loading()) {
+                <p>Taken laden...</p>
+            } @else if (error()) {
+                <p class="error">{{ error() }}</p>
+
+                <button type="button" (click)="loadTodos()">
+                    Opnieuw proberen
+                </button>
+            }
+
+            @else if (todos().length > 0) {
+
+                <ul class="todo-list">
+
+                    @for (todo of todos(); track todo.id) {
+
+                        <li [class.completed]="todo.isCompleted">
+
+                            <label class="todo-label">
+
+                                <input
+                                    type="checkbox"
+                                    [checked]="todo.isCompleted"
+                                    (change)="toggleTodo(todo)"
+                                >
+
+                                <span>{{ todo.title }}</span>
+
+                            </label>
+
+                            <button
+                                type="button"
+                                class="delete-button"
+                                (click)="deleteTodo(todo.id)"
+                                [attr.aria-label]="'Verwijder ' + todo.title"
+                            >
+                                x
+                            </button>
+
+                        </li>
+
+                    }
+
+                </ul>
+
+            } @else {
+
+                <div class="empty-state">
+                    <p>Je hebt momenteel geen taken.</p>
+                    <span>Voeg hierboven je eerste taak toe!</span>
+                </div>
+
+            }
+
+        </section>
+
+    </section>
+
+</main>
