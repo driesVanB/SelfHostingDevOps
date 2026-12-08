@@ -164,7 +164,58 @@ services:
       retries: 10
       start_period: 30s
 
+  #Backend van todo applicatie
+  todo-api:
+    build:
+      context: ./apps/todoList/backend
+      dockerfile: Dockerfile
 
+    image: selfhosting/todolist-api:1.0
+    restart: unless-stopped
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    networks:
+      - proxy
+      - todo-db
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.todo-api.rule=Host(`todo.${DOMAIN}`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.todo-api.entrypoints=web"
+      - "traefik.http.routers.todo-api.priority=100"
+      - "traefik.http.services.todo-api.loadbalancer.server.port=8080"
+
+  #Frontend van todo applicatie
+  todo-frontend:
+    build:
+      context: ./apps/todoList/frontend
+      dockerfile: Dockerfile
+
+    image: selfhosting/todolist-frontend:1.0
+    restart: unless-stopped
+
+    networks:
+      - proxy
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.todo-frontend.rule=Host(`todo.${DOMAIN}`)"
+      - "traefik.http.routers.todo-frontend.entrypoints=web"
+      - "traefik.http.routers.todo-frontend.priority=10"
+      - "traefik.http.services.todo-frontend.loadbalancer.server.port=80"
 
 
 networks:
