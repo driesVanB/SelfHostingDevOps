@@ -36,6 +36,14 @@ services:
       - "traefik.http.routers.info.entrypoints=web"
       - "traefik.http.services.info.loadbalancer.server.port=80"
 
+        # Tailscale
+      - "traefik.http.routers.info-ts.rule=Host(`${TAILSCALE_HOSTNAME}`) && PathPrefix(`/info`)"
+      - "traefik.http.routers.info-ts.entrypoints=web"
+      - "traefik.http.routers.info-ts.middlewares=info-strip"
+      - "traefik.http.routers.info-ts.service=info"
+
+      - "traefik.http.middlewares.info-strip.stripprefix.prefixes=/info"
+
   #A Dark Room
   adarkroom:
     build:
@@ -51,6 +59,15 @@ services:
       - "traefik.http.routers.adarkroom.rule=Host(`darkroom.${DOMAIN}`)"
       - "traefik.http.routers.adarkroom.entrypoints=web"
       - "traefik.http.services.adarkroom.loadbalancer.server.port=80"
+
+      # Tailscale
+      - "traefik.http.routers.adarkroom-ts.rule=Host(`${TAILSCALE_HOSTNAME}`) && (Path(`/darkroom`) || PathPrefix(`/darkroom/`))"
+      - "traefik.http.routers.adarkroom-ts.entrypoints=web"
+      - "traefik.http.routers.adarkroom-ts.middlewares=adarkroom-strip"
+      - "traefik.http.routers.adarkroom-ts.service=adarkroom"
+      - "traefik.http.routers.adarkroom-ts.priority=20"
+
+      - "traefik.http.middlewares.adarkroom-strip.stripprefix.prefixes=/darkroom"
 
   #GameVault
   gamevault:
@@ -74,10 +91,36 @@ services:
       - proxy
 
     labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.gamevault.rule=Host(`games.${DOMAIN}`)"
-      - "traefik.http.routers.gamevault.entrypoints=web"
-      - "traefik.http.services.gamevault.loadbalancer.server.port=8080"
+          - "traefik.enable=true"
+          - "traefik.http.routers.gamevault.rule=Host(`games.${DOMAIN}`)"
+          - "traefik.http.routers.gamevault.entrypoints=web"
+          - "traefik.http.routers.gamevault.service=gamevault"
+
+          # GameVault op de root van het Tailscale-domein
+          - "traefik.http.routers.gamevault-ts-ui.rule=Host(`${TAILSCALE_HOSTNAME}`) && PathPrefix(`/`)"
+          - "traefik.http.routers.gamevault-ts-ui.entrypoints=web"
+          - "traefik.http.routers.gamevault-ts-ui.priority=1"
+          - "traefik.http.routers.gamevault-ts-ui.service=gamevault"
+
+          # Tailscale: GameVault API
+          - "traefik.http.routers.gamevault-ts-api.rule=Host(`${TAILSCALE_HOSTNAME}`) && (Path(`/api`) || PathPrefix(`/api/`))"
+          - "traefik.http.routers.gamevault-ts-api.entrypoints=web"
+          - "traefik.http.routers.gamevault-ts-api.priority=90"
+          - "traefik.http.routers.gamevault-ts-api.service=gamevault"
+
+          # Tailscale: JavaScript en CSS
+          - "traefik.http.routers.gamevault-ts-assets.rule=Host(`${TAILSCALE_HOSTNAME}`) && PathPrefix(`/assets/`)"
+          - "traefik.http.routers.gamevault-ts-assets.entrypoints=web"
+          - "traefik.http.routers.gamevault-ts-assets.priority=90"
+          - "traefik.http.routers.gamevault-ts-assets.service=gamevault"
+
+          # Tailscale: logo
+          - "traefik.http.routers.gamevault-ts-logo.rule=Host(`${TAILSCALE_HOSTNAME}`) && Path(`/logo.svg`)"
+          - "traefik.http.routers.gamevault-ts-logo.entrypoints=web"
+          - "traefik.http.routers.gamevault-ts-logo.priority=90"
+          - "traefik.http.routers.gamevault-ts-logo.service=gamevault"
+
+          - "traefik.http.services.gamevault.loadbalancer.server.port=8080"
 
   #Oasis File Server
   oasis:
