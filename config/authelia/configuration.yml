@@ -1,0 +1,46 @@
+server:
+  address: 'tcp://:9091/'
+
+  endpoints:
+    authz:
+      forward-auth:
+        implementation: 'ForwardAuth'
+        authn_strategies:
+          - name: 'CookieSession'
+
+log:
+  level: 'info'
+
+authentication_backend:
+  file:
+    path: '/config/users_database.yml'
+    watch: true
+
+access_control:
+  default_policy: 'deny'
+
+  rules:
+    - domain: 'auth.{{ env "PUBLIC_DOMAIN" }}'
+      policy: 'bypass'
+
+    - domain: '*.{{ env "PUBLIC_DOMAIN" }}'
+      policy: 'one_factor'
+
+session:
+  cookies:
+    - domain: '{{ env "PUBLIC_DOMAIN" }}'
+      authelia_url: 'https://auth.{{ env "PUBLIC_DOMAIN" }}'
+      default_redirection_url: 'https://info.{{ env "PUBLIC_DOMAIN" }}'
+      name: 'authelia_session'
+      same_site: 'lax'
+      inactivity: '5m'
+      expiration: '1h'
+      remember_me: '1M'
+
+storage:
+  local:
+    path: '/data/db.sqlite3'
+
+notifier:
+  filesystem:
+    filename: '/data/notification.txt'
