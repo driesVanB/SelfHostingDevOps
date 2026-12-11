@@ -9,7 +9,7 @@ services:
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
       - "--entrypoints.web.address=:80"
-      - "--entrypoints.web.forwardedHeaders.trustedIPs=172.18.0.11/32"
+      - "--entrypoints.web.forwardedHeaders.trustedIPs=172.19.0.5/32"
 
     ports:
       - "80:80"
@@ -34,7 +34,8 @@ services:
       - traefik
 
     networks:
-      - proxy
+      proxy:
+        ipv4_address: 172.19.0.5
 
   #Authentication
   authelia:
@@ -339,6 +340,10 @@ networks:
 
   proxy:
     driver: bridge
+    ipam:
+      config:
+        - subnet: 172.19.0.0/24
+          ip_range: 172.19.0.128/25
 
   todo-db:
     driver: bridge
