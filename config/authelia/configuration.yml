@@ -23,6 +23,9 @@ access_control:
     - domain: 'auth.{{ env "PUBLIC_DOMAIN" }}'
       policy: 'bypass'
 
+    - domain: 'info.{{ env "PUBLIC_DOMAIN" }}'
+      policy: 'bypass'
+
     - domain: '*.{{ env "PUBLIC_DOMAIN" }}'
       policy: 'one_factor'
 

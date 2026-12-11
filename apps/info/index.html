@@ -1,13 +1,225 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>info Pagina</title>
+    <meta name="description" content="Een overzicht van mijn zelfgehoste DevOps-project en de gebruikte technologieën.">
+    <title>SelfHostingDevOps</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header>
+        <section class="hero">
+            <p class="eyebrow">Mijn DevOps-project</p>
+            <h1>Mijn eigen zelfgehoste omgeving.</h1>
+            <p>
+                Een verzameling van applicaties en diensten die op eigen
+                hardware draaien, beheerd worden met Docker en publiek
+                beschikbaar zijn via Cloudflare Tunnel.
+            </p>
+        </section>
+    </header>
 
-    <h1>DevOps Self Hosting</h1>
+    <main>
+
+        <section id="project">
+            <h2>Over het project</h2>
+            <p>
+                Dit project bestaat uit een zelfbeheerde server waarop
+                verschillende applicaties draaien in Docker-containers.
+                Met behulp van een reverse proxy worden de diensten
+                afzonderlijk bereikbaar gemaakt.
+            </p>
+            <p>
+                Het doel is om een onderhoudbare, beveiligde en
+                reproduceerbare self-hosted omgeving op te bouwen.
+            </p>
+        </section>
+
+        <section id="diensten">
+            <h2>Gehoste diensten</h2>
+            <p class="section-description">
+                De omgeving bevat verschillende applicaties met elk hun eigen functie.
+            </p>
+
+            
+<div class="service-grid">
+
+    <article class="service-card">
+        <h3>Info</h3>
+        <p>
+            <strong>Wat is het?</strong><br>
+            Een statische webpagina met informatie over deze self-hosted omgeving.
+        </p>
+    </article>
+
+    <article class="service-card">
+        <h3>A Dark Room</h3>
+        <p>
+            <strong>Wat is het?</strong><br>
+            Een minimalistische, browsergebaseerde tekstgame waarin de speler
+            geleidelijk een wereld ontdekt en uitbreidt.
+        </p>
+        <p>
+            <strong>Waarom gekozen?</strong><br>
+            Het is een lichte applicatie die eenvoudig zelf te hosten is
+            en aantoont dat ook interactieve webapplicaties via de reverse proxy
+            beschikbaar gemaakt kunnen worden.
+        </p>
+        <a href="https://darkroom.ikhoudvandevops.com">Open dienst →</a>
+    </article>
+
+    <article class="service-card">
+        <h3>GameVault</h3>
+        <p>
+            <strong>Wat is het?</strong><br>
+            Een zelfgehost platform om een digitale gamebibliotheek te beheren,
+            inclusief gamebestanden en bijbehorende informatie.
+        </p>
+        <p>
+            <strong>Waarom gekozen?</strong><br>
+            Het biedt een praktische manier om een eigen gamebibliotheek
+            te beheren zonder afhankelijk te zijn van een externe hostingdienst.
+        </p>
+        <a href="https://games.ikhoudvandevops.com">Open dienst →</a>
+    </article>
+
+    <article class="service-card">
+        <h3>Oasis</h3>
+        <p>
+            <strong>Wat is het?</strong><br>
+            Een zelfgehoste bestandsserver waarmee bestanden online
+            opgeslagen, bekeken en geüpload kunnen worden.
+        </p>
+        <p>
+            <strong>Waarom gekozen?</strong><br>
+            Hiermee kan ik mijn eigen bestandsopslag beheren
+            en bestanden beschikbaar maken zonder een externe cloudopslagdienst
+            te gebruiken.
+        </p>
+        <a href="https://files.ikhoudvandevops.com">Open dienst →</a>
+    </article>
+
+    <article class="service-card">
+        <h3>Uptime Kuma</h3>
+        <p>
+            <strong>Wat is het?</strong><br>
+            Een monitoringtool die controleert of websites, servers
+            en andere diensten bereikbaar zijn.
+        </p>
+        <p>
+            <strong>Waarom gekozen?</strong><br>
+            Hiermee kan ik de beschikbaarheid van mijn gehoste applicaties
+            opvolgen en snel ontdekken wanneer een dienst niet meer werkt.
+        </p>
+        <a href="https://status.ikhoudvandevops.com">Open dienst →</a>
+    </article>
+
+    <article class="service-card">
+        <h3>Jellyfin</h3>
+        <p>
+            <strong>Wat is het?</strong><br>
+            Een open-source mediaserver waarmee eigen films en video's
+            georganiseerd en gestreamd kunnen worden.
+        </p>
+        <p>
+            <strong>Waarom gekozen?</strong><br>
+            Hiermee kan ik mijn eigen mediabibliotheek beheren en vanaf
+            verschillende apparaten bekijken, zonder afhankelijk te zijn
+            van commerciële streamingdiensten.
+        </p>
+        <a href="https://video.ikhoudvandevops.com">Open dienst →</a>
+    </article>
+
+    <article class="service-card">
+        <h3>Todo-app</h3>
+        <p>
+            <strong>Wat is het?</strong><br>
+            Een zelfontwikkelde applicatie waarmee gebruikers taken
+            kunnen aanmaken, bekijken, aanpassen en verwijderen.
+        </p>
+        <p>
+            <strong>Waarom gekozen?</strong><br>
+            Deze applicatie toont hoe verschillende technologieën samenwerken.
+            De frontend is gebouwd met Angular, de backend met ASP.NET Core
+            en de gegevens worden opgeslagen in MySQL.
+        </p>
+        <a href="https://todo.ikhoudvandevops.com">Open dienst →</a>
+    </article>
+
+    <article class="service-card">
+        <h3>Authelia</h3>
+        <p>
+            <strong>Wat is het?</strong><br>
+            Een zelfgehoste authenticatieservice die gebruikers controleert
+            voordat ze toegang krijgen tot beveiligde applicaties.
+        </p>
+        <p>
+            <strong>Waarom gekozen?</strong><br>
+            Hiermee kan ik één centrale authenticatielaag gebruiken
+            om alle publieke applicaties te beveiligen.
+            De toegang wordt via Traefik gecontroleerd.
+        </p>
+        <a href="https://auth.ikhoudvandevops.com">Open dienst →</a>
+    </article>
+
+</div>
+
+        </section>
+
+        <section id="technologie">
+            <h2>Gebruikte technologieën</h2>
+
+            <div class="technology-grid">
+                <article>
+                    <h3>Docker</h3>
+                    <p>De applicaties draaien in afzonderlijke containers die beheerd worden met Docker Compose.</p>
+                </article>
+
+                <article>
+                    <h3>Traefik</h3>
+                    <p>Verzorgt de reverse proxy en stuurt verkeer naar de juiste applicatie.</p>
+                </article>
+
+                <article>
+                    <h3>Cloudflare Tunnel</h3>
+                    <p>Maakt de applicaties publiek bereikbaar zonder inkomende poorten op de router te openen.</p>
+                </article>
+
+                <article>
+                    <h3>Authelia</h3>
+                    <p>Voegt een centrale authenticatielaag toe aan de publieke diensten.</p>
+                </article>
+
+                <article>
+                    <h3>MySQL</h3>
+                    <p>Beheert de gegevens van de zelfontwikkelde Todo-applicatie.</p>
+                </article>
+
+                <article>
+                    <h3>Uptime Kuma</h3>
+                    <p>Controleert of de verschillende diensten beschikbaar blijven.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="beveiliging">
+            <h2>Beveiliging en beheer</h2>
+            <p>
+                Publieke verbindingen verlopen via Cloudflare Tunnel.
+                Traefik verdeelt de aanvragen over de juiste applicaties.
+                Authelia controleert de identiteit van bezoekers voordat
+                zij toegang krijgen tot de beveiligde diensten.
+            </p>
+            <p>
+                De gegevens worden opgeslagen in persistente Docker-volumes.
+                Met afzonderlijke back-up- en herstelscripts kan de omgeving
+                beheerd en hersteld worden.
+            </p>
+        </section>
+
+    </main>
 
 </body>
 </html>
