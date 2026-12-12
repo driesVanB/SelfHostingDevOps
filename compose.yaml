@@ -295,6 +295,7 @@ services:
 
     labels:
       - "traefik.enable=true"
+      - "traefik.docker.network=selfhosting_proxy"
 
       - "traefik.http.routers.todo-api.rule=Host(`todo.${DOMAIN}`) && PathPrefix(`/api`)"
       - "traefik.http.routers.todo-api.entrypoints=web"
@@ -308,6 +309,7 @@ services:
       - "traefik.http.routers.todo-api-public.service=todo-api"
 
       - "traefik.http.services.todo-api.loadbalancer.server.port=8080"
+      
 
   #Frontend van todo applicatie
   todo-frontend:
